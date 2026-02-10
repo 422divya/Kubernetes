@@ -1,0 +1,28 @@
+[divya@localhost ~]$ helm repo add nginx-stable https://helm.nginx.com/stable
+helm repo update
+"nginx-stable" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "nginx-stable" chart repository
+...Successfully got an update from the "ingress-nginx" chart repository
+Update Complete. ⎈Happy Helming!⎈
+[divya@localhost ~]$
+[divya@localhost ~]$ helm repo list
+NAME            URL
+ingress-nginx   https://kubernetes.github.io/ingress-nginx
+nginx-stable    https://helm.nginx.com/stable
+[divya@localhost ~]$ helm install nginx-ingress nginx-stable/nginx-ingress \
+  --namespace ingress-nginx-new \
+  --create-namespace \
+  --set controller.service.type=NodePort
+NAME: nginx-ingress
+LAST DEPLOYED: Tue Feb 10 09:19:39 2026
+NAMESPACE: ingress-nginx-new
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+NGINX Ingress Controller 5.3.3 has been installed.
+
+For release notes, see: https://docs.nginx.com/nginx-ingress-controller/changelog/
+
+For Helm installation instructions, see: https://docs.nginx.com/nginx-ingress-controller/install/helm/
